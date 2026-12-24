@@ -46,7 +46,7 @@ function SectionHeading({ title, href, linkLabel }: { title: string; href?: stri
 
 function ProductRow({ products }: { products: CatalogProduct[] }) {
   return (
-    <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+    <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
       {products.map((p) => (
         <div key={p.id} className="w-[68%] shrink-0 snap-start sm:w-auto">
           <ProductCard product={p} sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 68vw" />
@@ -82,7 +82,7 @@ export default async function HomePage() {
       <section className="border-b border-stone-200">
         <div className="mx-auto grid max-w-[90rem] lg:min-h-[calc(100svh-6.25rem)] lg:grid-cols-[1.05fr_1fr]">
           <div className="relative order-1 aspect-[5/4] bg-label sm:aspect-[16/10] lg:order-2 lg:aspect-auto">
-            <Image src={EDITORIAL.hero.src} alt={EDITORIAL.hero.alt} fill preload sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-[50%_70%]" />
+            <Image src={EDITORIAL.hero.src} alt={EDITORIAL.hero.alt} fill preload sizes="(min-width: 1024px) 48vw, (min-width: 640px) 100vw, 70vw" className="object-cover object-[50%_70%]" />
           </div>
           <div className="order-2 flex flex-col justify-center px-4 py-10 sm:px-6 sm:py-14 lg:order-1 lg:px-10 lg:py-16">
             <h1 className="display max-w-[12ch] animate-rise text-[40px] sm:text-[60px] xl:text-[76px]">{BRAND.tagline}</h1>
