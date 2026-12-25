@@ -10,13 +10,14 @@ import { compareSizes } from '@/lib/catalog'
 import type { CatalogProduct } from '@/lib/catalog-filter'
 import { EDITORIAL } from '@/lib/editorial'
 import { formatMoney } from '@/lib/money'
+import { FREE_DELIVERY_LINE } from '@/lib/test-shop'
 import { footSizes } from '@/lib/size-chart'
 import { getBestsellerIds, getCatalog, getNavigation } from '@/server/queries/catalog'
 import { getStoreContent } from '@/server/queries/settings'
 
 export const metadata: Metadata = {
   title: { absolute: `${BRAND.name} — ${BRAND.tagline}` },
-  description: 'Пүүз, ботинк, өсгийтэй гутал, туфли, хүүхдийн гутал. Размер, өнгө тус бүрийн үлдэгдэл бодит цагт. (Портфолио демо)',
+  description: 'Пүүз, ботинк, өсгийтэй гутал, туфли, хүүхдийн гутал. Размер, өнгө тус бүрийн үлдэгдэл бодит цагт.',
   alternates: { canonical: '/' },
   // Shared links (Messenger, Facebook) show this card; product pages use their own photo.
   openGraph: {
@@ -36,7 +37,7 @@ function SectionHeading({ title, href, linkLabel }: { title: string; href?: stri
     <div className="mb-7 flex items-end justify-between gap-6">
       <h2 className="display text-[28px] sm:text-[38px]">{title}</h2>
       {href && (
-        <Link href={href} className="link-underline hidden shrink-0 items-center gap-1.5 pb-1 text-[14px] font-semibold sm:inline-flex">
+        <Link href={href} className="link-underline hidden shrink-0 items-center gap-1.5 pb-1 text-[16px] font-semibold sm:inline-flex">
           {linkLabel ?? 'Бүгдийг үзэх'} <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       )}
@@ -80,7 +81,7 @@ export default async function HomePage() {
     <>
       {/* Hero: the size run is the way in */}
       <section className="border-b border-stone-200">
-        <div className="mx-auto grid max-w-[90rem] lg:min-h-[calc(100svh-6.25rem)] lg:grid-cols-[1.05fr_1fr]">
+        <div className="mx-auto grid max-w-[90rem] lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[1.05fr_1fr]">
           <div className="relative order-1 aspect-[5/4] bg-label sm:aspect-[16/10] lg:order-2 lg:aspect-auto">
             <Image src={EDITORIAL.hero.src} alt={EDITORIAL.hero.alt} fill preload sizes="(min-width: 1024px) 48vw, (min-width: 640px) 100vw, 70vw" className="object-cover object-[50%_70%]" />
           </div>
@@ -90,7 +91,7 @@ export default async function HomePage() {
               Пүүз, ботинк, туфли, хүүхдийн гутал. Размер бүрийн үлдэгдэл бодит цагт харагдана, хүргэгч хаалган дээр хүлээж байхад өмсөж үзнэ.
             </p>
             <div className="mt-9 animate-rise [animation-delay:160ms]">
-              <p className="text-[14px] font-semibold">Размераа сонго — зөвхөн таны размерт байгаа гутал харагдана</p>
+              <p className="text-[16px] font-semibold">Размераа сонго — зөвхөн таны размерт байгаа гутал харагдана</p>
               <ul className="mt-3 grid grid-cols-5 gap-2 sm:flex sm:flex-wrap" aria-label="Размераар үзэх">
                 {ADULT_RUN.map((size) => (
                   <li key={size}>
@@ -100,7 +101,7 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
                 {kidsSizes.length > 0 && (
                   <Link href="/shop/kids" className="link-underline inline-flex items-center gap-1.5 font-medium">
                     Хүүхдийн гутал, {kidsSizes[0]}–{kidsSizes[kidsSizes.length - 1]} <ArrowRight className="h-3.5 w-3.5" />
@@ -117,10 +118,10 @@ export default async function HomePage() {
 
       {/* Service strip */}
       <section className="border-b border-stone-200 bg-white">
-        <div className="container-page grid gap-4 py-5 text-[14px] text-charcoal sm:grid-cols-3">
+        <div className="container-page grid gap-4 py-5 text-[16px] text-charcoal sm:grid-cols-3">
           <p className="flex items-center gap-3">
             <Truck className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-            {freeFrom ? `Улаанбаатарт ${formatMoney(freeFrom)}-өөс дээш үнэгүй хүргэлт` : 'Улаанбаатар, орон нутагт хүргэлттэй'}
+            {content.shipping.every((s) => s.fee === 0) ? FREE_DELIVERY_LINE : freeFrom ? `Улаанбаатарт ${formatMoney(freeFrom)}-өөс дээш үнэгүй хүргэлт` : 'Улаанбаатар, орон нутагт хүргэлттэй'}
           </p>
           <p className="flex items-center gap-3">
             <DoorOpen className="h-4 w-4 shrink-0" strokeWidth={1.6} />
@@ -128,7 +129,7 @@ export default async function HomePage() {
           </p>
           <p className="flex items-center gap-3">
             <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-            Туслах размер, үлдэгдлийг сангаас шууд шалгана
+            Чатбот үнэ, размер, үлдэгдлийг шууд хэлнэ
           </p>
         </div>
       </section>
@@ -147,8 +148,8 @@ export default async function HomePage() {
                     )}
                   </div>
                   <div className="flex items-baseline justify-between gap-2 px-3 py-3">
-                    <span className="font-display text-[15px] font-semibold">{c.name}</span>
-                    <span className="text-[13px] text-stone-600">{c.count}</span>
+                    <span className="font-display text-[16.5px] font-semibold">{c.name}</span>
+                    <span className="text-[15.5px] text-stone-600">{c.count}</span>
                   </div>
                 </Link>
               </li>
@@ -174,7 +175,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-center gap-8 p-6 sm:p-12 lg:p-14">
             <div>
               <h2 className="display text-[34px] sm:text-[48px]">Хасах 30 хэмд бэлэн</h2>
-              <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-white/75">
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75">
                 Ноосон доторлогоо, ус түлхэгч арьс, мөсөн дээр гулгахгүй ул. Улаанбаатарын өвөлд зориулж сонгосон ботинкууд.
               </p>
             </div>
@@ -183,8 +184,8 @@ export default async function HomePage() {
                 {winter.map((p) => (
                   <li key={p.id}>
                     <Link href={`/products/${p.slug}`} className="group flex items-center justify-between gap-4 py-3.5">
-                      <span className="text-[15px] group-hover:underline group-hover:underline-offset-4">{p.name}</span>
-                      <span className="shrink-0 font-display text-[15px] tabular-nums">{formatMoney(p.minPrice)}</span>
+                      <span className="text-[16.5px] group-hover:underline group-hover:underline-offset-4">{p.name}</span>
+                      <span className="shrink-0 font-display text-[16.5px] tabular-nums">{formatMoney(p.minPrice)}</span>
                     </Link>
                   </li>
                 ))}
@@ -209,7 +210,7 @@ export default async function HomePage() {
             )}
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/70 to-transparent p-5 pt-20 text-white sm:p-6 sm:pt-24">
               <div>
-                {tile.note && <p className="text-[13px] text-white/80">{tile.note}</p>}
+                {tile.note && <p className="text-[15.5px] text-white/80">{tile.note}</p>}
                 <p className="display mt-1 text-[26px] sm:text-[30px]">{tile.label}</p>
               </div>
               <ArrowRight className="mb-2 h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
@@ -242,11 +243,11 @@ export default async function HomePage() {
                     <span className="size-chip pointer-events-none bg-label" aria-hidden>
                       {i + 1}
                     </span>
-                    <p className="pt-2.5 text-[15.5px] leading-relaxed text-charcoal">{step}</p>
+                    <p className="pt-2.5 text-[17px] leading-relaxed text-charcoal">{step}</p>
                   </li>
                 ))}
               </ol>
-              <Link href="/size-guide" className="link-underline mt-8 inline-flex items-center gap-1.5 text-[14px] font-semibold">
+              <Link href="/size-guide" className="link-underline mt-8 inline-flex items-center gap-1.5 text-[16px] font-semibold">
                 Размерын бүтэн хүснэгт <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -265,15 +266,15 @@ export default async function HomePage() {
           </div>
           <div className="max-w-lg">
             <h2 className="display text-[30px] sm:text-[44px]">Хаалган дээр өмсөж үзнэ</h2>
-            <div className="prose-store mt-6 text-[15.5px] leading-relaxed text-charcoal">
+            <div className="prose-store mt-6 text-[17px] leading-relaxed text-charcoal">
               <p>Гутлыг зургаар нь сонгоход хэцүү. Тиймээс хүргэгч хаалган дээр хүлээж байхад өмсөж үзээд, таарахгүй бол тэр дор нь буцааж болно.</p>
               <p>Гэртээ өмсөөд размер нь таарахгүй байвал 14 хоногийн дотор нэг удаа үнэгүй сольж өгнө.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              <Link href="/help/exchange" className="link-underline inline-flex items-center gap-1.5 text-[14px] font-semibold">
+              <Link href="/help/exchange" className="link-underline inline-flex items-center gap-1.5 text-[16px] font-semibold">
                 Размер солих нөхцөл <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-              <Link href="/about" className="link-underline inline-flex items-center gap-1.5 text-[14px] font-semibold">
+              <Link href="/about" className="link-underline inline-flex items-center gap-1.5 text-[16px] font-semibold">
                 Дэлгүүрийн тухай <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

@@ -7,18 +7,18 @@ export const STORE_VOICE = {
   /** Used in the AI instructions ("a fictional <kindEn>"). */
   kindEn: 'shoe store (sneakers, boots, heels, formal shoes, flats, slippers and kids’ shoes)',
   /** Starter buttons in the empty assistant window. */
-  starters: ['Ямар пүүз байна?', 'Челси ботинк 38 байгаа юу?', '200,000₮-өөс доош ямар гутал байна?', 'Хүргэлт хэд хоног вэ?', 'Яаж захиалах вэ?'],
+  starters: ['Ямар пүүз байна?', 'Челси ботинк 38 байгаа юу?', 'Хамгийн хямд нь аль вэ?', 'Хүргэлт хэд хоног вэ?', 'Яаж захиалах вэ?'],
   /** "Show me what you have" follow-ups. */
   browse: ['Ямар пүүз байна?', 'Өвөлд ямар гутал тохирох вэ?'],
   /** How to order in the chat, written the way a shopper would. */
   orderExample: 'Бүх хар пүүз 42 авъя',
-  inputPlaceholder: 'Жишээ: челси ботинк 38 байгаа юу?',
-  searchPlaceholder: 'Юу хайж байна вэ? — пүүз, челси, өвлийн ботинк…',
+  inputPlaceholder: 'Асуултаа бичнэ үү',
+  searchPlaceholder: 'Юу хайж байна вэ? пүүз, челси, өвлийн ботинк…',
   /** Example questions on the admin's test-chat page. */
   tryThese: [
     'Челси ботинк 38 байгаа юу?',
     'ene puuz hed ve',
-    '200,000₮-өөс доош ямар гутал байна?',
+    'Хамгийн хямд нь аль вэ?',
     'Хөлийн урт 26.4 см, ямар размер авах вэ?',
     'Хүргэлт хэд хоног вэ?',
     'Бүх хар пүүз 42 авъя → энд захиалъя',

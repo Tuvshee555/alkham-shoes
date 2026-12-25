@@ -13,7 +13,7 @@ export function FootSizeFinder({ sizes }: { sizes: FootSize[] }) {
 
   return (
     <div className="border-[1.5px] border-ink bg-white p-5 sm:p-7">
-      <label htmlFor={id} className="block text-[14px] font-medium">
+      <label htmlFor={id} className="block text-[16px] font-medium">
         Хөлийн урт, см
       </label>
       <div className="mt-3 flex items-stretch gap-3">
@@ -34,7 +34,7 @@ export function FootSizeFinder({ sizes }: { sizes: FootSize[] }) {
           {hit ? hit.size : '—'}
         </div>
       </div>
-      <p id={`${id}-result`} className="mt-4 min-h-[3rem] text-[14px] leading-relaxed text-charcoal" aria-live="polite">
+      <p id={`${id}-result`} className="mt-4 min-h-[3rem] text-[16px] leading-relaxed text-charcoal" aria-live="polite">
         {!value.trim() && 'Хэмжсэн уртаа оруулахад размер тань гарна.'}
         {value.trim() && hit && (
           <>

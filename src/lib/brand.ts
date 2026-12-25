@@ -11,7 +11,7 @@ export const BRAND = {
   tagline: 'Алхам бүрт тохирно.',
   /** One-line positioning used in metadata. */
   description:
-    'ALKHAM — Улаанбаатарын гудамж, өвөлд зориулсан пүүз, ботинк, туфлийн зохиомол гутлын дэлгүүр. Ursgal Digital-ын портфолио демо.',
+    'ALKHAM — Улаанбаатарын гудамж, өвөлд зориулсан пүүз, ботинк, туфлийн зохиомол гутлын дэлгүүр. Ursgal Digital-ын хийсэн жишээ дэлгүүр.',
   /** `.example` is a reserved domain (RFC 2606), so this can never reach a real inbox. */
   email: 'hello@alkham.example',
   /** The demo brand's Facebook Page (an Ursgal Digital demo Page; its Messenger is answered by the shop bot). */
@@ -30,4 +30,4 @@ export const BRAND = {
 
 /** Shown wherever a visitor could mistake the demo for a real shop. */
 export const DEMO_NOTICE =
-  'Энэ бол Ursgal Digital-ын хийсэн жишээ сайт. Брэнд, бүтээгдэхүүн, үнэ, үлдэгдэл бүгд зохиомол, бодит захиалга, төлбөр авахгүй.'
+  'Энэ бол Ursgal Digital-ын хийсэн жишээ сайт. Брэнд, бараа нь зохиомол. Захиалга хүргэгдэхгүй.'
