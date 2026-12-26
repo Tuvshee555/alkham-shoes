@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { FootSizeFinder } from '@/components/store/foot-size-finder'
+import { AGENCY_TEL } from '@/components/store/shop-contact'
 import { SizeGuideTable } from '@/components/store/size-guide-table'
+import { BRAND } from '@/lib/brand'
+import { formatPhone } from '@/lib/phone'
 import { footSizes } from '@/lib/size-chart'
 import { getStoreContent } from '@/server/queries/settings'
 
@@ -47,7 +50,7 @@ export default async function SizeGuidePage() {
             <h2 className="mb-2 font-semibold">Хэрхэн хэмжих вэ</h2>
             <p>
               Цаасан дээр өсгийгөө хананд тулган, оймстойгоо зогсоно. Хамгийн урт хурууныхаа үзүүрийг тэмдэглээд хананаас тэмдэг хүртэл хэмжинэ. Оройн
-              цагаар хэмжвэл илүү зөв — хөл өдрийн турш бага зэрэг томордог. Хоёр размерын дунд байвал туслахаас асуугаарай.
+              цагаар хэмжвэл илүү зөв — хөл өдрийн турш бага зэрэг томордог. Хоёр размерын дунд байвал <a href={AGENCY_TEL} className="whitespace-nowrap underline underline-offset-4">{formatPhone(BRAND.agencyPhone)}</a> дугаарт залгаж асуугаарай.
             </p>
           </section>
         </aside>

@@ -1,15 +1,17 @@
-import { ArrowRight, DoorOpen, MessageCircle, Truck } from 'lucide-react'
+import { ArrowRight, DoorOpen, Phone, Truck } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FootSizeFinder } from '@/components/store/foot-size-finder'
 import { ProductCard } from '@/components/store/product-card'
+import { AGENCY_TEL } from '@/components/store/shop-contact'
 import { buttonClass } from '@/components/ui/button'
 import { BRAND } from '@/lib/brand'
 import { compareSizes } from '@/lib/catalog'
 import type { CatalogProduct } from '@/lib/catalog-filter'
 import { EDITORIAL } from '@/lib/editorial'
 import { formatMoney } from '@/lib/money'
+import { formatPhone } from '@/lib/phone'
 import { FREE_DELIVERY_LINE } from '@/lib/test-shop'
 import { footSizes } from '@/lib/size-chart'
 import { getBestsellerIds, getCatalog, getNavigation } from '@/server/queries/catalog'
@@ -128,8 +130,8 @@ export default async function HomePage() {
             Хаалган дээр өмсөж үзээд, таарахгүй бол буцаана
           </p>
           <p className="flex items-center gap-3">
-            <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-            Чатбот үнэ, размер, үлдэгдлийг шууд хэлнэ
+            <Phone className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+            <span>Асуух бол залгаарай: <a href={AGENCY_TEL} className="whitespace-nowrap underline underline-offset-4">{formatPhone(BRAND.agencyPhone)}</a></span>
           </p>
         </div>
       </section>

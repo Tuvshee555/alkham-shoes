@@ -2,6 +2,9 @@
 
 import Link from 'next/link'
 import { useId, useState } from 'react'
+import { AGENCY_TEL } from '@/components/store/shop-contact'
+import { BRAND } from '@/lib/brand'
+import { formatPhone } from '@/lib/phone'
 import { sizeForFoot, type FootSize } from '@/lib/size-chart'
 
 /** Foot length in, size out — with a link to the shoes in stock in that size. */
@@ -44,7 +47,7 @@ export function FootSizeFinder({ sizes }: { sizes: FootSize[] }) {
             </Link>
           </>
         )}
-        {value.trim() && !hit && 'Энэ урттай размер манайд алга. Туслахаас асуугаарай — ойролцоо загвар санал болгоно.'}
+        {value.trim() && !hit && <>Энэ урттай размер манайд алга. <a href={AGENCY_TEL} className="whitespace-nowrap underline underline-offset-4">{formatPhone(BRAND.agencyPhone)}</a> дугаарт залгаж асуугаарай — ойролцоо загвар санал болгоно.</>}
       </p>
     </div>
   )
